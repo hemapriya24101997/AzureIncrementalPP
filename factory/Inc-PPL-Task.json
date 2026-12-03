@@ -1,0 +1,16 @@
+{
+	"name": "Inc-PPL-Task",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "southindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "8173a288-f078-4205-bc54-4705a686e95b",
+		"tenantId": "dd597c0f-ec19-453b-9305-fa854746bf27"
+	}
+}

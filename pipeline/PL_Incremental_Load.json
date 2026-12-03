@@ -1,0 +1,270 @@
+{
+	"name": "PL_Incremental_Load",
+	"properties": {
+		"activities": [
+			{
+				"name": "Lookup_Metadata",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "SELECT\n    TableID,\n    SourceSchema,\n    SourceTable,\n    WatermarkColumn,\n    PrimaryKeyColumn,\n    TargetFolder,\n    LoadType,\n    LastWatermark,\n    IsActive\nFROM dbo.ETL_Metadata\nWHERE IsActive = 1;",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "DS_SQL_Source",
+						"type": "DatasetReference",
+						"parameters": {
+							"pSchema": {
+								"value": "dbo",
+								"type": "Expression"
+							},
+							"pTable": {
+								"value": "ETL_Metadata",
+								"type": "Expression"
+							}
+						}
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "ForEach1",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Lookup_Metadata",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Lookup_Metadata').output.value",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "Lookup_Upper_Watermark",
+							"type": "Lookup",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "AzureSqlSource",
+									"sqlReaderQuery": {
+										"value": "@concat(\n'SELECT MAX(', item().WatermarkColumn,\n') AS UpperWatermark FROM ',\nitem().SourceSchema, '.', item().SourceTable\n)",
+										"type": "Expression"
+									},
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"dataset": {
+									"referenceName": "DS_SQL_Source",
+									"type": "DatasetReference",
+									"parameters": {
+										"pSchema": {
+											"value": "@item().SourceSchema",
+											"type": "Expression"
+										},
+										"pTable": {
+											"value": "@item().SourceTable",
+											"type": "Expression"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Copy_data_Table",
+							"type": "Copy",
+							"dependsOn": [
+								{
+									"activity": "Lookup_Upper_Watermark",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "AzureSqlSource",
+									"sqlReaderQuery": {
+										"value": "@concat(\n'SELECT * FROM [', item().SourceSchema, '].[', item().SourceTable,\n'] WHERE [', item().WatermarkColumn, '] > CAST(''',\nstring(item().LastWatermark),\n''' AS datetime2) AND [', item().WatermarkColumn,\n'] <= CAST(''',\nstring(activity('Lookup_Upper_Watermark').output.firstRow.UpperWatermark),\n''' AS datetime2)'\n)\n",
+										"type": "Expression"
+									},
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"sink": {
+									"type": "ParquetSink",
+									"storeSettings": {
+										"type": "AzureBlobFSWriteSettings"
+									},
+									"formatSettings": {
+										"type": "ParquetWriteSettings"
+									}
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "DS_SQL_Source",
+									"type": "DatasetReference",
+									"parameters": {
+										"pSchema": {
+											"value": "@item().SourceSchema",
+											"type": "Expression"
+										},
+										"pTable": {
+											"value": "@item().SourceTable",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "DS_ADLS_Parquet_Sink",
+									"type": "DatasetReference",
+									"parameters": {
+										"pFolder": {
+											"value": "@item().TargetFolder",
+											"type": "Expression"
+										},
+										"pFileName": {
+											"value": "@concat(item().SourceTable,'.parquet')",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Lookup_NewWatermark",
+							"type": "Lookup",
+							"dependsOn": [
+								{
+									"activity": "Copy_data_Table",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "AzureSqlSource",
+									"sqlReaderQuery": {
+										"value": "@concat(\n'SELECT MAX(',\nitem().WatermarkColumn,\n') AS NewWatermark FROM ',\nitem().SourceSchema,\n'.',\nitem().SourceTable\n)",
+										"type": "Expression"
+									},
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"dataset": {
+									"referenceName": "DS_SQL_Source",
+									"type": "DatasetReference",
+									"parameters": {
+										"pSchema": {
+											"value": "@item().SourceSchema",
+											"type": "Expression"
+										},
+										"pTable": {
+											"value": "@item().SourceTable",
+											"type": "Expression"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Update_Watermark_Script",
+							"type": "Script",
+							"dependsOn": [
+								{
+									"activity": "Lookup_NewWatermark",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"linkedServiceName": {
+								"referenceName": "HpAzureSqlDatabase",
+								"type": "LinkedServiceReference"
+							},
+							"typeProperties": {
+								"scripts": [
+									{
+										"type": "NonQuery",
+										"text": {
+											"value": "@concat(\n'UPDATE dbo.ETL_Metadata SET LastWatermark = CAST(''',\nstring(activity('Lookup_NewWatermark').output.firstRow.NewWatermark),\n''' AS datetime2) WHERE SourceSchema = ''',\nitem().SourceSchema,\n''' AND SourceTable = ''',\nitem().SourceTable,\n''' AND IsActive = 1;'\n)",
+											"type": "Expression"
+										}
+									}
+								],
+								"scriptBlockExecutionTimeout": "02:00:00"
+							}
+						}
+					]
+				}
+			}
+		],
+		"annotations": [],
+		"lastPublishTime": "2026-12-03T14:40:10Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}
