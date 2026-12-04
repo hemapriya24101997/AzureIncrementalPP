@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "Inc-PPL-Task"
+		},
+		"HpAzureDataLakeStorage_accountKey": {
+			"value": ""
+		},
+		"HpAzureSqlDatabase_password": {
+			"value": ""
+		},
+		"HpAzureDataLakeStorage_properties_typeProperties_url": {
+			"value": "https://hpstgaccount2410.dfs.core.windows.net/"
+		},
+		"HpAzureSqlDatabase_properties_typeProperties_server": {
+			"value": "inc-ppl-sql-02.database.windows.net"
+		},
+		"HpAzureSqlDatabase_properties_typeProperties_database": {
+			"value": "sql-inc-ppl-01"
+		},
+		"HpAzureSqlDatabase_properties_typeProperties_userName": {
+			"value": "CloudSA585af1bb"
+		}
+	}
+}
