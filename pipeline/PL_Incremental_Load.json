@@ -258,6 +258,42 @@
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
 							}
+						},
+						{
+							"name": "Insert_Audit_Log",
+							"type": "Script",
+							"dependsOn": [
+								{
+									"activity": "Update_Watermark_Script",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"linkedServiceName": {
+								"referenceName": "HpAzureSqlDatabase",
+								"type": "LinkedServiceReference"
+							},
+							"typeProperties": {
+								"scripts": [
+									{
+										"type": "NonQuery",
+										"text": {
+											"value": "@concat(\n'INSERT INTO dbo.ETL_Audit\n(PipelineRunID, PipelineName, TableName, RowsRead, RowsCopied, Status, StartTime, EndTime, ErrorMessage, LoggedAt)\nVALUES (''',\npipeline().RunId,\n''', ''',\npipeline().Pipeline,\n''', ''',\nitem().SourceTable,\n''', ',\nstring(activity('Copy_data_Table').output.rowsRead),\n', ',\nstring(activity('Copy_data_Table').output.rowsCopied),\n', ''Succeeded'', SYSUTCDATETIME(), SYSUTCDATETIME(), NULL, SYSUTCDATETIME())'\n)",
+											"type": "Expression"
+										}
+									}
+								],
+								"scriptBlockExecutionTimeout": "02:00:00"
+							}
 						}
 					]
 				}
