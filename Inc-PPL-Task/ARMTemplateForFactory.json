@@ -115,7 +115,7 @@
 										"source": {
 											"type": "AzureSqlSource",
 											"sqlReaderQuery": {
-												"value": "@concat(\n'SELECT MAX(', item().WatermarkColumn,\n') AS UpperWatermark FROM ',\nitem().SourceSchema, '.', item().SourceTable\n)",
+												"value": "@concat(\n'SELECT LastWatermark AS UpperWatermark\nFROM dbo.ETL_Metadata\nWHERE SourceTable = ''',\nitem().SourceTable,\n''''\n)",
 												"type": "Expression"
 											},
 											"queryTimeout": "02:00:00",
