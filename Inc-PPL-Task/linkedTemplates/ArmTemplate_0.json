@@ -335,7 +335,7 @@
 									"type": "Copy",
 									"dependsOn": [
 										{
-											"activity": "Lookup_Upper_Watermark",
+											"activity": "Lookup_NewWatermark",
 											"dependencyConditions": [
 												"Succeeded"
 											]
@@ -353,7 +353,7 @@
 										"source": {
 											"type": "AzureSqlSource",
 											"sqlReaderQuery": {
-												"value": "@concat(\n'SELECT * FROM [', item().SourceSchema, '].[', item().SourceTable,\n'] WHERE [', item().WatermarkColumn, '] > CAST(''',\nstring(item().LastWatermark),\n''' AS datetime2) AND [', item().WatermarkColumn,\n'] <= CAST(''',\nstring(activity('Lookup_Upper_Watermark').output.firstRow.UpperWatermark),\n''' AS datetime2)'\n)\n",
+												"value": "@concat(\n'SELECT * FROM [', item().SourceSchema, '].[', item().SourceTable,\n'] WHERE [', item().WatermarkColumn, '] > CAST(''',\nstring(item().LastWatermark),\n''' AS datetime2) AND [', item().WatermarkColumn,\n'] <= CAST(''',\nstring(activity('Lookup_NewWatermark').output.firstRow.NewWatermark),\n''' AS datetime2)'\n)",
 												"type": "Expression"
 											},
 											"queryTimeout": "02:00:00",
@@ -416,7 +416,7 @@
 									"type": "Lookup",
 									"dependsOn": [
 										{
-											"activity": "Copy_data_Table",
+											"activity": "Lookup_Upper_Watermark",
 											"dependencyConditions": [
 												"Succeeded"
 											]
@@ -461,7 +461,7 @@
 									"type": "Script",
 									"dependsOn": [
 										{
-											"activity": "Lookup_NewWatermark",
+											"activity": "Copy_data_Table",
 											"dependencyConditions": [
 												"Succeeded"
 											]
