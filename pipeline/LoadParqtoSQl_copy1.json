@@ -7,7 +7,7 @@
 				"type": "ForEach",
 				"dependsOn": [
 					{
-						"activity": "Get Metadata1",
+						"activity": "Filter parquet files",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -54,7 +54,7 @@
 				}
 			},
 			{
-				"name": "Get Metadata1",
+				"name": "read all the files from source folder",
 				"type": "GetMetadata",
 				"dependsOn": [],
 				"policy": {
@@ -79,6 +79,29 @@
 					},
 					"formatSettings": {
 						"type": "ParquetReadSettings"
+					}
+				}
+			},
+			{
+				"name": "Filter parquet files",
+				"type": "Filter",
+				"dependsOn": [
+					{
+						"activity": "read all the files from source folder",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Get Metadata1').output.childItems",
+						"type": "Expression"
+					},
+					"condition": {
+						"value": "@and(\n    equals(item().type,'File'),\n    endsWith(item().name,'.Parquet')\n    )",
+						"type": "Expression"
 					}
 				}
 			}
