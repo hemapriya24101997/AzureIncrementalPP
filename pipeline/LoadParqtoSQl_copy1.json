@@ -16,7 +16,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
-						"value": "@activity('Filter parquet files').output",
+						"value": "@activity('Filter parquet files').output.value",
 						"type": "Expression"
 					},
 					"isSequential": true,
