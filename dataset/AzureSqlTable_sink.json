@@ -5,12 +5,17 @@
 			"referenceName": "HpAzureSqlDatabase",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"Tablename": {
+				"type": "string"
+			}
+		},
 		"annotations": [],
 		"type": "AzureSqlTable",
 		"schema": [],
 		"typeProperties": {
 			"schema": "dbo",
-			"table": "Parquet_Extraction"
+			"table": ""
 		}
 	}
 }
