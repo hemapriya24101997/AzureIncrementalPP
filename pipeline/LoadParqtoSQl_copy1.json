@@ -86,6 +86,50 @@
 									}
 								}
 							]
+						},
+						{
+							"name": "sp_fromstagging_to_xmlextraction",
+							"type": "SqlServerStoredProcedure",
+							"dependsOn": [
+								{
+									"activity": "Copy data",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"storedProcedureName": "[dbo].[usp_ExtractXMLToTarget]",
+								"storedProcedureParameters": {
+									"SourceSchema": {
+										"value": "",
+										"type": "String"
+									},
+									"SourceTable": {
+										"value": {
+											"value": "@concat('stg_', replace(item().name, '.parquet', ''))",
+											"type": "Expression"
+										},
+										"type": "String"
+									},
+									"TargetTable": {
+										"value": "",
+										"type": "String"
+									}
+								}
+							},
+							"linkedServiceName": {
+								"referenceName": "HpAzureSqlDatabase",
+								"type": "LinkedServiceReference"
+							}
 						}
 					]
 				}
