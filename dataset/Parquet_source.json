@@ -10,7 +10,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"folderPath": "source/bridge_billing_entityhistory",
+				"folderPath": "source",
 				"fileSystem": "xmlextraction"
 			},
 			"compressionCodec": "snappy"
