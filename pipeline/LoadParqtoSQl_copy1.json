@@ -107,7 +107,7 @@
 							},
 							"userProperties": [],
 							"typeProperties": {
-								"storedProcedureName": "[dbo].[usp_ProcessXMLDynamically]",
+								"storedProcedureName": "[dbo].[usp_ExtractXML_Dynamic]",
 								"storedProcedureParameters": {
 									"SourceSchema": {
 										"value": "dbo",
