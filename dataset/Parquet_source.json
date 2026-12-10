@@ -22,7 +22,7 @@
 				"folderPath": "source",
 				"fileSystem": "xmlextraction"
 			},
-			"compressionCodec": "snappy"
+			"compressionCodec": null
 		},
 		"schema": [
 			{
