@@ -1,0 +1,42 @@
+{
+	"name": "Parquet_source",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "HpAzureDataLakeStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "part-00000-tid-1451791297755516335-30865a9f-4c11-49c0-ab3f-55f4dc651161-129-1.c000.snappy.parquet",
+				"folderPath": "source/bridge_billing_entityhistory",
+				"fileSystem": "xmlextraction"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": [
+			{
+				"name": "Id",
+				"type": "INT_64"
+			},
+			{
+				"name": "ChangesXml",
+				"type": "UTF8"
+			},
+			{
+				"name": "OperationHistoryId",
+				"type": "INT_64"
+			},
+			{
+				"name": "ResourceId",
+				"type": "UTF8"
+			},
+			{
+				"name": "ResourceTypeID",
+				"type": "INT_64"
+			}
+		]
+	}
+}
