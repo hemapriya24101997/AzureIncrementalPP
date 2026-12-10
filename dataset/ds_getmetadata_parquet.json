@@ -1,0 +1,261 @@
+{
+	"name": "ds_getmetadata_parquet",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "HpAzureDataLakeStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"folderPath": "source",
+				"fileSystem": "xmlextraction"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": [
+			{
+				"name": "Id",
+				"type": "INT64"
+			},
+			{
+				"name": "PremiumXml",
+				"type": "UTF8"
+			},
+			{
+				"name": "TransactionXml",
+				"type": "UTF8"
+			},
+			{
+				"name": "TotalPremium_Amount",
+				"type": "DOUBLE"
+			},
+			{
+				"name": "TotalPremium_CurrencyCode",
+				"type": "UTF8"
+			},
+			{
+				"name": "EndorsementNumber",
+				"type": "DOUBLE"
+			},
+			{
+				"name": "CancellationReasonId",
+				"type": "INT32"
+			},
+			{
+				"name": "CoveragePeriods",
+				"type": "INT32"
+			},
+			{
+				"name": "QuoteExpiryDate",
+				"type": "INT32"
+			},
+			{
+				"name": "WorkflowStatusXml",
+				"type": "UTF8"
+			},
+			{
+				"name": "IsIndividualAssured",
+				"type": "INT64"
+			},
+			{
+				"name": "AssuredUserID",
+				"type": "INT64"
+			},
+			{
+				"name": "AssuredCompanyID",
+				"type": "INT64"
+			},
+			{
+				"name": "AssuredName",
+				"type": "UTF8"
+			},
+			{
+				"name": "AssuredAddress",
+				"type": "UTF8"
+			},
+			{
+				"name": "AssuredCity",
+				"type": "UTF8"
+			},
+			{
+				"name": "AssuredState",
+				"type": "UTF8"
+			},
+			{
+				"name": "AssuredEmail",
+				"type": "INT32"
+			},
+			{
+				"name": "AssuredPhone",
+				"type": "UTF8"
+			},
+			{
+				"name": "DistributorCompanyResource_Id",
+				"type": "INT64"
+			},
+			{
+				"name": "DistributorName",
+				"type": "UTF8"
+			},
+			{
+				"name": "DistributorCode",
+				"type": "UTF8"
+			},
+			{
+				"name": "CoverageInfoXml",
+				"type": "UTF8"
+			},
+			{
+				"name": "PreviousCoverageInfoXml",
+				"type": "INT32"
+			},
+			{
+				"name": "TotalNetPremiumAmount",
+				"type": "DOUBLE"
+			},
+			{
+				"name": "TotalCommissionAmount",
+				"type": "DOUBLE"
+			},
+			{
+				"name": "TotalTaxAmount",
+				"type": "DOUBLE"
+			},
+			{
+				"name": "AdjustmentNumber",
+				"type": "INT32"
+			},
+			{
+				"name": "UnderwritingWorkstationXml",
+				"type": "INT32"
+			},
+			{
+				"name": "DeclarationPeriod_Id",
+				"type": "INT32"
+			},
+			{
+				"name": "PolicyTransactionNumber",
+				"type": "INT32"
+			},
+			{
+				"name": "CorrectionType_Id",
+				"type": "INT32"
+			},
+			{
+				"name": "SourceTransaction_Id",
+				"type": "DOUBLE"
+			},
+			{
+				"name": "VersionNumber",
+				"type": "DOUBLE"
+			},
+			{
+				"name": "IsObsolete",
+				"type": "INT32"
+			},
+			{
+				"name": "RelatedOutOfSequenceTransaction_Id",
+				"type": "INT32"
+			},
+			{
+				"name": "BindSequenceNo",
+				"type": "INT64"
+			},
+			{
+				"name": "IsOutOfSequence",
+				"type": "INT32"
+			},
+			{
+				"name": "AssuredCountry",
+				"type": "UTF8"
+			},
+			{
+				"name": "AssuredFirstName",
+				"type": "INT32"
+			},
+			{
+				"name": "AssuredLastName",
+				"type": "INT32"
+			},
+			{
+				"name": "AssuredEmployeeNumber",
+				"type": "INT32"
+			},
+			{
+				"name": "AssuredZip",
+				"type": "UTF8"
+			},
+			{
+				"name": "AssuredFax",
+				"type": "UTF8"
+			},
+			{
+				"name": "AssuredWebSite",
+				"type": "UTF8"
+			},
+			{
+				"name": "IsContraction",
+				"type": "INT32"
+			},
+			{
+				"name": "PolicyTerm_Id",
+				"type": "INT64"
+			},
+			{
+				"name": "MasterCoverPeriod_Id",
+				"type": "INT64"
+			},
+			{
+				"name": "PolicyTransactionType_Id",
+				"type": "INT64"
+			},
+			{
+				"name": "PolicyTransactionStatus_Id",
+				"type": "INT64"
+			},
+			{
+				"name": "Resource_Id",
+				"type": "INT64"
+			},
+			{
+				"name": "RegularReferralStatus_Id",
+				"type": "INT64"
+			},
+			{
+				"name": "ComplianceReferralStatus_Id",
+				"type": "INT64"
+			},
+			{
+				"name": "ManualBindReferralStatus_Id",
+				"type": "INT64"
+			},
+			{
+				"name": "SpecialQuoteReferralStatus_Id",
+				"type": "INT64"
+			},
+			{
+				"name": "ReinstatementReason_Id",
+				"type": "INT32"
+			},
+			{
+				"name": "AcceptedQuote_Id",
+				"type": "INT64"
+			},
+			{
+				"name": "PremiumAmount",
+				"type": "DOUBLE"
+			},
+			{
+				"name": "TaxAmount",
+				"type": "INT32"
+			},
+			{
+				"name": "HasLinkedPolicies",
+				"type": "INT32"
+			}
+		]
+	}
+}
