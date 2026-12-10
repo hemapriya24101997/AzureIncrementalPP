@@ -110,7 +110,7 @@
 								"storedProcedureName": "[dbo].[usp_ExtractXMLToTarget]",
 								"storedProcedureParameters": {
 									"SourceSchema": {
-										"value": "",
+										"value": "dbo",
 										"type": "String"
 									},
 									"SourceTable": {
@@ -121,7 +121,10 @@
 										"type": "String"
 									},
 									"TargetTable": {
-										"value": "",
+										"value": {
+											"value": "@concat(\n    'dbo.',\n    replace(\n        replace(item().name, '.parquet', ''),\n        'stg_',\n        ''\n    ),\n    '_Extracted'\n)",
+											"type": "Expression"
+										},
 										"type": "String"
 									}
 								}
