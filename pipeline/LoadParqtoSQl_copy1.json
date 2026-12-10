@@ -107,7 +107,7 @@
 							},
 							"userProperties": [],
 							"typeProperties": {
-								"storedProcedureName": "[dbo].[usp_ExtractXMLToTarget]",
+								"storedProcedureName": "[dbo].[usp_ProcessXMLDynamically]",
 								"storedProcedureParameters": {
 									"SourceSchema": {
 										"value": "dbo",
@@ -116,13 +116,6 @@
 									"SourceTable": {
 										"value": {
 											"value": "@concat('stg_', replace(item().name, '.parquet', ''))",
-											"type": "Expression"
-										},
-										"type": "String"
-									},
-									"TargetTable": {
-										"value": {
-											"value": "@concat(\n    'dbo.',\n    replace(\n        replace(item().name, '.parquet', ''),\n        'stg_',\n        ''\n    ),\n    '_Extracted'\n)",
 											"type": "Expression"
 										},
 										"type": "String"
