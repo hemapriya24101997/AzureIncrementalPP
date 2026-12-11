@@ -23,7 +23,8 @@
 					"dataset": {
 						"referenceName": "AzureSqlTable_lookupsource",
 						"type": "DatasetReference"
-					}
+					},
+					"firstRowOnly": false
 				}
 			}
 		],
