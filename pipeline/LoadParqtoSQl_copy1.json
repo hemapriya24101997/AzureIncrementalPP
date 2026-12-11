@@ -107,13 +107,17 @@
 							},
 							"userProperties": [],
 							"typeProperties": {
-								"storedProcedureName": "[dbo].[usp_ExtractXML_Dynamic]",
+								"storedProcedureName": "[dbo].[usp_ExtractXMLColumns]",
 								"storedProcedureParameters": {
-									"SourceSchema": {
+									"PrimaryKeyColumn": {
+										"value": "id",
+										"type": "String"
+									},
+									"SchemaName": {
 										"value": "dbo",
 										"type": "String"
 									},
-									"SourceTable": {
+									"TableName": {
 										"value": {
 											"value": "@concat('stg_', replace(item().name, '.parquet', ''))",
 											"type": "Expression"
@@ -152,6 +156,7 @@
 					],
 					"storeSettings": {
 						"type": "AzureBlobFSReadSettings",
+						"recursive": true,
 						"enablePartitionDiscovery": false
 					},
 					"formatSettings": {
