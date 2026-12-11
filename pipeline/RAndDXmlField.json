@@ -26,6 +26,57 @@
 					},
 					"firstRowOnly": false
 				}
+			},
+			{
+				"name": "ForEach1",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "LKP_Meteadata",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('LKP_Meteadata').output.value",
+						"type": "Expression"
+					},
+					"isSequential": true,
+					"activities": [
+						{
+							"name": "Script1",
+							"type": "Script",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"linkedServiceName": {
+								"referenceName": "HpAzureSqlDatabase",
+								"type": "LinkedServiceReference"
+							},
+							"typeProperties": {
+								"scripts": [
+									{
+										"type": "Query",
+										"text": {
+											"value": "\nDECLARE\n    @SQL NVARCHAR(MAX),\n    @Parameter1 NVARCHAR(MAX),\n    @Parameter2 NVARCHAR(MAX),\n    @Parameter3 NVARCHAR(MAX),\n    @Parameter4 NVARCHAR(MAX);\n\nSELECT\n    @Parameter1 = Parameter1,\n    @Parameter2 = Parameter2,\n    @Parameter3 = Parameter3,\n    @Parameter4 = Parameter4\nFROM dbo.Data_Extraction_Config\nWHERE TableSchema = 'dbo'\n  AND TableName = 'stg_snappy'\n  AND ExtractionType = 'XML'\n  AND IsActive = 1;\n\n-- Concatenate configuration parameters\nSET @SQL =\n    COALESCE(@Parameter1, '') + CHAR(13) + CHAR(10) +\n    COALESCE(@Parameter2, '') + CHAR(13) + CHAR(10) +\n    COALESCE(@Parameter3, '') + CHAR(13) + CHAR(10) +\n    COALESCE(@Parameter4, '');\n\n-- Display generated SQL for validation\nSELECT @SQL AS GeneratedSQL;\n\n-- Execute generated SQL\nEXEC sys.sp_executesql @SQL;\n",
+											"type": "Expression"
+										}
+									}
+								],
+								"scriptBlockExecutionTimeout": "02:00:00"
+							}
+						}
+					]
+				}
 			}
 		],
 		"annotations": []
