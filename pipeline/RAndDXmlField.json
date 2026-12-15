@@ -67,7 +67,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "DECLARE\n    @Parameter1 NVARCHAR(MAX),\n    @Parameter2 NVARCHAR(MAX),\n    @Parameter3 NVARCHAR(MAX),\n    @FinalSQL NVARCHAR(MAX);\n\nSELECT\n    @Parameter1 = Parameter1,\n    @Parameter2 = Parameter2,\n    @Parameter3 = Parameter3\nFROM dbo.Data_Extraction_Config\nWHERE TableSchema = 'dbo'\n  AND TableName = 'stg_snappy'\n  AND ExtractionType = 'XML'\n  AND IsActive = 1;\n\nSET @FinalSQL =\n    COALESCE(@Parameter1, '') + CHAR(13) + CHAR(10) +\n    COALESCE(@Parameter2, '') + CHAR(13) + CHAR(10) +\n    COALESCE(@Parameter3, '');\n\n-- Display the generated query\nSELECT @FinalSQL AS GeneratedSQL;",
+											"value": "DECLARE\n    @Parameter1 NVARCHAR(MAX),\n    @Parameter2 NVARCHAR(MAX),\n    @Parameter3 NVARCHAR(MAX),\n    @FinalSQL NVARCHAR(MAX);\n\nSELECT\n    @Parameter1 = Parameter1,\n    @Parameter2 = Parameter2,\n    @Parameter3 = Parameter3\nFROM dbo.Data_Extraction_Config\nWHERE TableSchema = 'dbo'\n  AND TableName = 'stg_snappy'\n  AND ExtractionType = 'XML'\n  AND IsActive = 1;\n\nSET @FinalSQL =\n    COALESCE(@Parameter1, '') + CHAR(13) + CHAR(10) +\n    COALESCE(@Parameter2, '') + CHAR(13) + CHAR(10) +\n    COALESCE(@Parameter3, '');\n\n-- Display the generated query\n\nEXEC sys.sp_executesql @FinalSQL;",
 											"type": "Expression"
 										}
 									}
