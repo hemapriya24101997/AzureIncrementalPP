@@ -24,7 +24,8 @@
 					"dataset": {
 						"referenceName": "metadata_config_table_source",
 						"type": "DatasetReference"
-					}
+					},
+					"firstRowOnly": false
 				}
 			},
 			{
