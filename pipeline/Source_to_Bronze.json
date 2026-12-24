@@ -66,7 +66,10 @@
 								"scripts": [
 									{
 										"type": "Query",
-										"text": "SELECT CASE\r\n    WHEN EXISTS\r\n    (\r\n        SELECT 1\r\n        FROM INFORMATION_SCHEMA.TABLES\r\n        WHERE TABLE_SCHEMA = 'dbo'\r\n          AND TABLE_NAME = '@{item().SourceTable}'\r\n          AND TABLE_TYPE = 'BASE TABLE'\r\n    )\r\n    THEN 1\r\n    ELSE 0\r\nEND AS TableExists;"
+										"text": {
+											"value": "@concat(\n    'SELECT CASE WHEN EXISTS (\n        SELECT 1\n        FROM INFORMATION_SCHEMA.TABLES\n        WHERE TABLE_SCHEMA = ''',\n    item().Source_Schema_Name,\n    '''\n        AND TABLE_NAME = ''',\n    item().Source_Table_Name,\n    '''\n        AND TABLE_TYPE = ''BASE TABLE''\n    )\n    THEN 1\n    ELSE 0\n    END AS TableExists'\n)",
+											"type": "Expression"
+										}
 									}
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
