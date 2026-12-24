@@ -1,0 +1,16 @@
+{
+	"name": "metadata_table_source",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Dev_DB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "meta",
+			"table": "Ingestion_PL_Config"
+		}
+	}
+}
