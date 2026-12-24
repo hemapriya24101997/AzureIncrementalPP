@@ -1,0 +1,12 @@
+{
+	"name": "Source_db_table_check",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ParquetMigrationDB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	}
+}
