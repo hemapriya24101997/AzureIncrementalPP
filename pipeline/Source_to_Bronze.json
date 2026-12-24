@@ -17,6 +17,7 @@
 				"typeProperties": {
 					"source": {
 						"type": "AzureSqlSource",
+						"sqlReaderQuery": "SELECT\n    Source_Schema_Name,\n    Source_Table_Name\nFROM meta.Ingestion_PL_Config;",
 						"queryTimeout": "02:00:00",
 						"partitionOption": "None"
 					},
@@ -24,6 +25,53 @@
 						"referenceName": "metadata_config_table_source",
 						"type": "DatasetReference"
 					}
+				}
+			},
+			{
+				"name": "ForEach",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Fetch_sourcefile",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Fetch_sourcefile').output",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "Source_Table_verification",
+							"type": "Script",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"linkedServiceName": {
+								"referenceName": "ParquetMigrationDB",
+								"type": "LinkedServiceReference"
+							},
+							"typeProperties": {
+								"scripts": [
+									{
+										"type": "Query",
+										"text": "SELECT CASE\r\n    WHEN EXISTS\r\n    (\r\n        SELECT 1\r\n        FROM INFORMATION_SCHEMA.TABLES\r\n        WHERE TABLE_SCHEMA = 'dbo'\r\n          AND TABLE_NAME = '@{item().SourceTable}'\r\n          AND TABLE_TYPE = 'BASE TABLE'\r\n    )\r\n    THEN 1\r\n    ELSE 0\r\nEND AS TableExists;"
+									}
+								],
+								"scriptBlockExecutionTimeout": "02:00:00"
+							}
+						}
+					]
 				}
 			}
 		],
