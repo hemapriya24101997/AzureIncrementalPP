@@ -42,7 +42,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
-						"value": "@activity('Fetch_sourcefile').output",
+						"value": "@activity('Fetch_sourcefile').output.value",
 						"type": "Expression"
 					},
 					"activities": [
