@@ -1,5 +1,5 @@
 {
-	"name": "metadata_table_source",
+	"name": "metadata_config_table_source",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "Dev_DB",
