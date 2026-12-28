@@ -93,7 +93,7 @@
 								},
 								"ifTrueActivities": [
 									{
-										"name": "Copy data1",
+										"name": "Copy data",
 										"type": "Copy",
 										"dependsOn": [],
 										"policy": {
@@ -144,7 +144,17 @@
 										"outputs": [
 											{
 												"referenceName": "sink_dev_db_ds",
-												"type": "DatasetReference"
+												"type": "DatasetReference",
+												"parameters": {
+													"Target_Scehma_name": {
+														"value": "item().Target_Schema_Name",
+														"type": "Expression"
+													},
+													"Target_Table_name": {
+														"value": "item().Source_Table_Name",
+														"type": "Expression"
+													}
+												}
 											}
 										]
 									}
