@@ -91,73 +91,15 @@
 									"value": "@equals(\n    activity('Table_check_lookup').output.firstRow.TableExists,\n    1\n)",
 									"type": "Expression"
 								},
-								"ifTrueActivities": [
+								"ifFalseActivities": [
 									{
-										"name": "Copy data",
-										"type": "Copy",
+										"name": "Wait1",
+										"type": "Wait",
 										"dependsOn": [],
-										"policy": {
-											"timeout": "0.12:00:00",
-											"retry": 0,
-											"retryIntervalInSeconds": 30,
-											"secureOutput": false,
-											"secureInput": false
-										},
 										"userProperties": [],
 										"typeProperties": {
-											"source": {
-												"type": "AzureSqlSource",
-												"queryTimeout": "02:00:00",
-												"partitionOption": "None"
-											},
-											"sink": {
-												"type": "AzureSqlSink",
-												"writeBehavior": "insert",
-												"sqlWriterUseTableLock": false,
-												"disableMetricsCollection": false
-											},
-											"enableStaging": false,
-											"translator": {
-												"type": "TabularTranslator",
-												"typeConversion": true,
-												"typeConversionSettings": {
-													"allowDataTruncation": true,
-													"treatBooleanAsNumber": false
-												}
-											}
-										},
-										"inputs": [
-											{
-												"referenceName": "parquet_db_source_ds",
-												"type": "DatasetReference",
-												"parameters": {
-													"Source_Schema_name": {
-														"value": "@item().Source_Schema_Name",
-														"type": "Expression"
-													},
-													"Source_Table_name": {
-														"value": "@item().Source_Table_Name",
-														"type": "Expression"
-													}
-												}
-											}
-										],
-										"outputs": [
-											{
-												"referenceName": "sink_dev_db_ds",
-												"type": "DatasetReference",
-												"parameters": {
-													"Target_Scehma_name": {
-														"value": "@item().Target_Schema_name",
-														"type": "Expression"
-													},
-													"Target_Table_name": {
-														"value": "@item().Target_table_Name",
-														"type": "Expression"
-													}
-												}
-											}
-										]
+											"waitTimeInSeconds": 1
+										}
 									}
 								]
 							}
