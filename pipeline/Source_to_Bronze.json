@@ -47,35 +47,6 @@
 					},
 					"activities": [
 						{
-							"name": "Source_Table_verification",
-							"type": "Script",
-							"dependsOn": [],
-							"policy": {
-								"timeout": "0.12:00:00",
-								"retry": 0,
-								"retryIntervalInSeconds": 30,
-								"secureOutput": false,
-								"secureInput": false
-							},
-							"userProperties": [],
-							"linkedServiceName": {
-								"referenceName": "ParquetMigrationDB",
-								"type": "LinkedServiceReference"
-							},
-							"typeProperties": {
-								"scripts": [
-									{
-										"type": "Query",
-										"text": {
-											"value": "@concat(\n    'SELECT CASE WHEN EXISTS (\n        SELECT 1\n        FROM INFORMATION_SCHEMA.TABLES\n        WHERE TABLE_SCHEMA = ''',\n    item().Source_Schema_Name,\n    '''\n        AND TABLE_NAME = ''',\n    item().Source_Table_Name,\n    '''\n        AND TABLE_TYPE = ''BASE TABLE''\n    )\n    THEN 1\n    ELSE 0\n    END AS TableExists'\n)",
-											"type": "Expression"
-										}
-									}
-								],
-								"scriptBlockExecutionTimeout": "02:00:00"
-							}
-						},
-						{
 							"name": "Table_check_lookup",
 							"type": "Lookup",
 							"dependsOn": [],
@@ -90,7 +61,10 @@
 							"typeProperties": {
 								"source": {
 									"type": "AzureSqlSource",
-									"sqlReaderQuery": "@concat(\n    'SELECT CASE WHEN EXISTS (\n        SELECT 1\n        FROM INFORMATION_SCHEMA.TABLES\n        WHERE TABLE_SCHEMA = ''',\n    item().Source_Schema_Name,\n    '''\n        AND TABLE_NAME = ''',\n    item().Source_Table_Name,\n    '''\n        AND TABLE_TYPE = ''BASE TABLE''\n    )\n    THEN 1\n    ELSE 0\n    END AS TableExists'\n)",
+									"sqlReaderQuery": {
+										"value": "@concat(\n    'SELECT CASE WHEN EXISTS (\n        SELECT 1\n        FROM INFORMATION_SCHEMA.TABLES\n        WHERE TABLE_SCHEMA = ''',\n    item().Source_Schema_Name,\n    '''\n        AND TABLE_NAME = ''',\n    item().Source_Table_Name,\n    '''\n        AND TABLE_TYPE = ''BASE TABLE''\n    )\n    THEN 1\n    ELSE 0\n    END AS TableExists'\n)",
+										"type": "Expression"
+									},
 									"queryTimeout": "02:00:00",
 									"partitionOption": "None"
 								},
@@ -98,6 +72,43 @@
 									"referenceName": "Source_db_table_check",
 									"type": "DatasetReference"
 								}
+							}
+						},
+						{
+							"name": "If Condition",
+							"type": "IfCondition",
+							"dependsOn": [
+								{
+									"activity": "Table_check_lookup",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"expression": {
+									"value": "@equals(\n    activity('Table_check_lookup').output.firstRow.TableExists,\n    1\n)",
+									"type": "Expression"
+								},
+								"ifTrueActivities": [
+									{
+										"name": "Copy data1",
+										"type": "Copy",
+										"dependsOn": [],
+										"policy": {
+											"timeout": "0.12:00:00",
+											"retry": 0,
+											"retryIntervalInSeconds": 30,
+											"secureOutput": false,
+											"secureInput": false
+										},
+										"userProperties": [],
+										"typeProperties": {
+											"enableStaging": false
+										}
+									}
+								]
 							}
 						}
 					]
