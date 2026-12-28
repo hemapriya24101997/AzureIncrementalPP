@@ -148,11 +148,11 @@
 												"type": "DatasetReference",
 												"parameters": {
 													"Target_Scehma_name": {
-														"value": "@item().Target_Schema_Name",
+														"value": "@item().Target_Schema_name",
 														"type": "Expression"
 													},
 													"Target_Table_name": {
-														"value": "@item().Target_Table_Name",
+														"value": "@item().Target_table_Name",
 														"type": "Expression"
 													}
 												}
