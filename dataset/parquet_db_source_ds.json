@@ -1,0 +1,20 @@
+{
+	"name": "parquet_db_source_ds",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ParquetMigrationDB",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"Source_Schema_name": {
+				"type": "string"
+			},
+			"Source_Table_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	}
+}
