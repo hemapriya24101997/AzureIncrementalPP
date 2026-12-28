@@ -17,7 +17,7 @@
 				"typeProperties": {
 					"source": {
 						"type": "AzureSqlSource",
-						"sqlReaderQuery": "SELECT\n    Source_Schema_Name,\n    Source_Table_Name\nFROM meta.Ingestion_PL_Config;",
+						"sqlReaderQuery": "SELECT\n    Source_Schema_Name,\n    Source_Table_Name,Target_Schema_name,Target_table_name\nFROM meta.Ingestion_PL_Config;",
 						"queryTimeout": "02:00:00",
 						"partitionOption": "None"
 					},
@@ -105,8 +105,48 @@
 										},
 										"userProperties": [],
 										"typeProperties": {
-											"enableStaging": false
-										}
+											"source": {
+												"type": "AzureSqlSource",
+												"queryTimeout": "02:00:00",
+												"partitionOption": "None"
+											},
+											"sink": {
+												"type": "AzureSqlSink",
+												"writeBehavior": "insert",
+												"sqlWriterUseTableLock": false
+											},
+											"enableStaging": false,
+											"translator": {
+												"type": "TabularTranslator",
+												"typeConversion": true,
+												"typeConversionSettings": {
+													"allowDataTruncation": true,
+													"treatBooleanAsNumber": false
+												}
+											}
+										},
+										"inputs": [
+											{
+												"referenceName": "parquet_db_source_ds",
+												"type": "DatasetReference",
+												"parameters": {
+													"Source_Schema_name": {
+														"value": "@item().Source_Schema_Name",
+														"type": "Expression"
+													},
+													"Source_Table_name": {
+														"value": "@item().Source_Table_Name",
+														"type": "Expression"
+													}
+												}
+											}
+										],
+										"outputs": [
+											{
+												"referenceName": "sink_dev_db_ds",
+												"type": "DatasetReference"
+											}
+										]
 									}
 								]
 							}

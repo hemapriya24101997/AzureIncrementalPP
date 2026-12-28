@@ -1,0 +1,12 @@
+{
+	"name": "sink_dev_db_ds",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Dev_DB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	}
+}
