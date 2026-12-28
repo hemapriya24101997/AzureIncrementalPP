@@ -114,6 +114,10 @@
 												"type": "AzureSqlSink",
 												"writeBehavior": "insert",
 												"sqlWriterUseTableLock": false,
+												"tableOption": {
+													"value": "@item().Target_table_name",
+													"type": "Expression"
+												},
 												"disableMetricsCollection": false
 											},
 											"enableStaging": false,
