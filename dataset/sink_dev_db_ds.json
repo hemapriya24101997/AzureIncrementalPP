@@ -5,6 +5,14 @@
 			"referenceName": "Dev_DB",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"Target_Scehma_name": {
+				"type": "string"
+			},
+			"Target_Table_name": {
+				"type": "string"
+			}
+		},
 		"annotations": [],
 		"type": "AzureSqlTable",
 		"schema": []
